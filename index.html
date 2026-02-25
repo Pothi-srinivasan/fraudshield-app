@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FraudShield App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        table {
+            border-collapse: collapse;
+            font-size: 12px;
+            min-width: 1200px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 4px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+              button {
+            padding: 6px 12px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>FraudShield Credit Card Prediction</h1>
+
+<form action="/" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv" required>
+    <button type="submit">Predict</button>
+</form>
+
+<br><br>
+
+{% if fraud_count is defined %}
+<h3>Total Transactions: {{ total }}</h3>
+<h3>Fraud Transactions: {{ fraud_count }}</h3>
+<h3>Fraud Percentage: {{ fraud_percent }}%</h3>
+{% endif %}
+
+{% if graph_url %}
+<h3>Fraud vs Normal Chart</h3>
+<img src="data:image/png;base64,{{ graph_url }}">
+{% endif %}
+{% if tables %}
+<br>
+<a href="/download">
+    <button>Download Results CSV</button>
+</a>
+<br><br>
+
+<div style="overflow-x:auto; width:100%;">
+    {{ tables|safe }}
+</div>
+{% endif %}
+
+</body>
+</html>

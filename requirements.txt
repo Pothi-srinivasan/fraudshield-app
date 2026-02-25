@@ -1,0 +1,6 @@
+flask
+pandas
+joblib
+matplotlib
+gunicorn
+scikit-learn
